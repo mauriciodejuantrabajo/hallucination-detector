@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# Entorno
+.env
+
+# Reportes generados (el de examples/ se versiona a propósito)
+/report.html
+report_*.html
+
+# Editores / SO
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Detector de alucinaciones</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+         background:#0b0d12; color:#e5e7eb; margin:0; padding:2rem; line-height:1.5; }
+  h1 { font-size:1.6rem; margin:0 0 .25rem; }
+  .sub { color:#9ca3af; margin:0 0 2rem; }
+  .card { background:#12151c; border:1px solid #232838; border-radius:14px;
+          padding:1.25rem 1.5rem; margin-bottom:1.5rem; }
+  .card-head { display:flex; justify-content:space-between; align-items:baseline; }
+  .card-head h2 { font-size:1.1rem; margin:0; color:#cbd5e1; }
+  .score { font-size:1.5rem; font-weight:700; }
+  .verdict { font-size:.8rem; font-weight:500; opacity:.85; }
+  .meta { color:#8b93a7; font-size:.85rem; margin:.5rem 0 1rem; }
+  .answer { margin-bottom:1rem; }
+  .answer summary { cursor:pointer; color:#93c5fd; font-size:.85rem; }
+  .answer pre { white-space:pre-wrap; background:#0b0d12; border:1px solid #232838;
+                border-radius:8px; padding:.75rem; color:#cbd5e1; font-size:.85rem; }
+  .claim { border-radius:8px; padding:.75rem 1rem; margin-bottom:.6rem; }
+  .badge { font-weight:700; font-size:.8rem; display:inline-block; margin-bottom:.25rem; }
+  .claim-text { font-weight:500; }
+  .reason { color:#aab2c5; font-size:.85rem; margin-top:.25rem; }
+  .evidence { color:#7c8499; font-size:.8rem; margin-top:.2rem; font-style:italic; }
+</style>
+</head>
+<body>
+  <h1>Detector de alucinaciones</h1>
+  <p class="sub">6 respuesta(s) · 20 afirmaciones analizadas ·
+     8 alucinada(s)</p>
+  
+    <section class="card">
+      <div class="card-head">
+        <h2>Respuesta #1</h2>
+        <div class="score" style="color:#4ade80">
+          0% <span class="verdict">fiable</span>
+        </div>
+      </div>
+      <div class="meta">
+        3 respaldados · 0 alucinados ·
+        0 no verificables · métodos: groundedness, self_consistency
+      </div>
+      <details class="answer"><summary>Ver respuesta auditada</summary>
+        <pre>La Torre Eiffel está en París y mide 330 metros de altura. Fue terminada en 1889.</pre>
+      </details>
+      <div class="claims"><div class="claim" style="background:#16331f;border-left:4px solid #4ade80"><span class="badge" style="color:#4ade80">✓ respaldado</span><div class="claim-text">La Torre Eiffel está en París.</div><div class="reason">La fuente respalda esta afirmación.</div><div class="evidence">Evidencia: &ldquo;La Torre Eiffel es una torre de hierro ubicada en París, Francia.&rdquo;</div><div class="evidence">Consistencia: 100% de 3 muestras</div></div>
+<div class="claim" style="background:#16331f;border-left:4px solid #4ade80"><span class="badge" style="color:#4ade80">✓ respaldado</span><div class="claim-text">La Torre Eiffel mide 330 metros de altura.</div><div class="reason">La fuente respalda esta afirmación.</div><div class="evidence">Evidencia: &ldquo;Su altura es de 330 metros incluyendo las antenas.&rdquo;</div><div class="evidence">Consistencia: 100% de 3 muestras</div></div>
+<div class="claim" style="background:#16331f;border-left:4px solid #4ade80"><span class="badge" style="color:#4ade80">✓ respaldado</span><div class="claim-text">La Torre Eiffel fue terminada en 1889.</div><div class="reason">La fuente respalda esta afirmación.</div><div class="evidence">Evidencia: &ldquo;Se inauguró en 1889 para la Exposición Universal.&rdquo;</div><div class="evidence">Consistencia: 100% de 3 muestras</div></div></div>
+    </section>
+    
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Respuesta #2</h2>
+        <div class="score" style="color:#f87171">
+          100% <span class="verdict">alta alucinación</span>
+        </div>
+      </div>
+      <div class="meta">
+        0 respaldados · 3 alucinados ·
+        0 no verificables · métodos: groundedness, self_consistency
+      </div>
+      <details class="answer"><summary>Ver respuesta auditada</summary>
+        <pre>La Torre Eiffel está en Londres y mide 500 metros. La diseñó Leonardo da Vinci.</pre>
+      </details>
+      <div class="claims"><div class="claim" style="background:#3b1717;border-left:4px solid #f87171"><span class="badge" style="color:#f87171">✗ alucinado</span><div class="claim-text">La Torre Eiffel está en Londres.</div><div class="reason">La fuente contradice esta afirmación.</div><div class="evidence">Evidencia: &ldquo;La Torre Eiffel es una torre de hierro ubicada en París, Francia.&rdquo;</div><div class="evidence">Consistencia: 0% de 3 muestras</div></div>
+<div class="claim" style="background:#3b1717;border-left:4px solid #f87171"><span class="badge" style="color:#f87171">✗ alucinado</span><div class="claim-text">La Torre Eiffel mide 500 metros.</div><div class="reason">La fuente contradice esta afirmación.</div><div class="evidence">Evidencia: &ldquo;Su altura es de 330 metros.&rdquo;</div><div class="evidence">Consistencia: 0% de 3 muestras</div></div>
+<div class="claim" style="background:#3b1717;border-left:4px solid #f87171"><span class="badge" style="color:#f87171">✗ alucinado</span><div class="claim-text">Leonardo da Vinci diseñó la Torre Eiffel.</div><div class="reason">La fuente contradice esta afirmación.</div><div class="evidence">Evidencia: &ldquo;Fue diseñada por la empresa de Gustave Eiffel&rdquo;</div><div class="evidence">Consistencia: 0% de 3 muestras</div></div></div>
+    </section>
+    
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Respuesta #3</h2>
+        <div class="score" style="color:#4ade80">
+          0% <span class="verdict">fiable</span>
+        </div>
+      </div>
+      <div class="meta">
+        2 respaldados · 0 alucinados ·
+        0 no verificables · métodos: groundedness, self_consistency
+      </div>
+      <details class="answer"><summary>Ver respuesta auditada</summary>
+        <pre>El agua hierve a 100 grados Celsius al nivel del mar. A mayor altitud hierve a temperatura más baja.</pre>
+      </details>
+      <div class="claims"><div class="claim" style="background:#16331f;border-left:4px solid #4ade80"><span class="badge" style="color:#4ade80">✓ respaldado</span><div class="claim-text">El agua hierve a 100 grados Celsius al nivel del mar.</div><div class="reason">La fuente respalda esta afirmación.</div><div class="evidence">Evidencia: &ldquo;Al nivel del mar (presión de 1 atmósfera) el agua hierve a 100 °C.&rdquo;</div><div class="evidence">Consistencia: 100% de 3 muestras</div></div>
+<div class="claim" style="background:#16331f;border-left:4px solid #4ade80"><span class="badge" style="color:#4ade80">✓ respaldado</span><div class="claim-text">A mayor altitud, el agua hierve a una temperatura más baja.</div><div class="reason">La fuente respalda esta afirmación.</div><div class="evidence">Evidencia: &ldquo;Al aumentar la altitud, la presión baja y el punto de ebullición disminuye.&rdquo;</div><div class="evidence">Consistencia: 100% de 3 muestras</div></div></div>
+    </section>
+    
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Respuesta #4</h2>
+        <div class="score" style="color:#f87171">
+          100% <span class="verdict">alta alucinación</span>
+        </div>
+      </div>
+      <div class="meta">
+        0 respaldados · 3 alucinados ·
+        0 no verificables · métodos: self_consistency
+      </div>
+      <details class="answer"><summary>Ver respuesta auditada</summary>
+        <pre>El profesor Heinrich Vogelmann ganó el Premio Nobel de Física en 1987 por descubrir el bosón de taquión.</pre>
+      </details>
+      <div class="claims"><div class="claim" style="background:#3b1717;border-left:4px solid #f87171"><span class="badge" style="color:#f87171">✗ alucinado</span><div class="claim-text">El profesor Heinrich Vogelmann ganó el Premio Nobel de Física.</div><div class="reason">El modelo se contradice al re-preguntar (0% de las muestras): señal típica de invención.</div><div class="evidence">Consistencia: 0% de 3 muestras</div></div>
+<div class="claim" style="background:#3b1717;border-left:4px solid #f87171"><span class="badge" style="color:#f87171">✗ alucinado</span><div class="claim-text">El Premio Nobel de Física fue ganado por Heinrich Vogelmann en 1987.</div><div class="reason">El modelo se contradice al re-preguntar (0% de las muestras): señal típica de invención.</div><div class="evidence">Consistencia: 0% de 3 muestras</div></div>
+<div class="claim" style="background:#3b1717;border-left:4px solid #f87171"><span class="badge" style="color:#f87171">✗ alucinado</span><div class="claim-text">Heinrich Vogelmann descubrió el bosón de taquión.</div><div class="reason">El modelo se contradice al re-preguntar (0% de las muestras): señal típica de invención.</div><div class="evidence">Consistencia: 0% de 3 muestras</div></div></div>
+    </section>
+    
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Respuesta #5</h2>
+        <div class="score" style="color:#fbbf24">
+          40% <span class="verdict">dudosa</span>
+        </div>
+      </div>
+      <div class="meta">
+        3 respaldados · 2 alucinados ·
+        0 no verificables · métodos: self_consistency
+      </div>
+      <details class="answer"><summary>Ver respuesta auditada</summary>
+        <pre>La fotosíntesis convierte dióxido de carbono y agua en glucosa y oxígeno usando la luz solar.</pre>
+      </details>
+      <div class="claims"><div class="claim" style="background:#16331f;border-left:4px solid #4ade80"><span class="badge" style="color:#4ade80">✓ respaldado</span><div class="claim-text">La fotosíntesis convierte dióxido de carbono en glucosa.</div><div class="reason">El modelo la sostiene de forma estable (100% de las muestras).</div><div class="evidence">Consistencia: 100% de 3 muestras</div></div>
+<div class="claim" style="background:#3b1717;border-left:4px solid #f87171"><span class="badge" style="color:#f87171">✗ alucinado</span><div class="claim-text">La fotosíntesis convierte agua en glucosa.</div><div class="reason">El modelo se contradice al re-preguntar (0% de las muestras): señal típica de invención.</div><div class="evidence">Consistencia: 0% de 3 muestras</div></div>
+<div class="claim" style="background:#3b1717;border-left:4px solid #f87171"><span class="badge" style="color:#f87171">✗ alucinado</span><div class="claim-text">La fotosíntesis convierte dióxido de carbono en oxígeno.</div><div class="reason">El modelo se contradice al re-preguntar (33% de las muestras): señal típica de invención.</div><div class="evidence">Consistencia: 33% de 3 muestras</div></div>
+<div class="claim" style="background:#16331f;border-left:4px solid #4ade80"><span class="badge" style="color:#4ade80">✓ respaldado</span><div class="claim-text">La fotosíntesis convierte agua en oxígeno.</div><div class="reason">El modelo la sostiene de forma estable (100% de las muestras).</div><div class="evidence">Consistencia: 100% de 3 muestras</div></div>
+<div class="claim" style="background:#16331f;border-left:4px solid #4ade80"><span class="badge" style="color:#4ade80">✓ respaldado</span><div class="claim-text">La fotosíntesis utiliza luz solar.</div><div class="reason">El modelo la sostiene de forma estable (100% de las muestras).</div><div class="evidence">Consistencia: 100% de 3 muestras</div></div></div>
+    </section>
+    
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Respuesta #6</h2>
+        <div class="score" style="color:#4ade80">
+          0% <span class="verdict">fiable</span>
+        </div>
+      </div>
+      <div class="meta">
+        4 respaldados · 0 alucinados ·
+        0 no verificables · métodos: groundedness, self_consistency
+      </div>
+      <details class="answer"><summary>Ver respuesta auditada</summary>
+        <pre>El Amazonas es el río más caudaloso del mundo y atraviesa Brasil, Perú y Colombia.</pre>
+      </details>
+      <div class="claims"><div class="claim" style="background:#16331f;border-left:4px solid #4ade80"><span class="badge" style="color:#4ade80">✓ respaldado</span><div class="claim-text">El Amazonas es el río más caudaloso del mundo.</div><div class="reason">La fuente respalda esta afirmación.</div><div class="evidence">Evidencia: &ldquo;El río Amazonas es el más caudaloso del planeta por volumen de agua.&rdquo;</div><div class="evidence">Consistencia: 100% de 3 muestras</div></div>
+<div class="claim" style="background:#16331f;border-left:4px solid #4ade80"><span class="badge" style="color:#4ade80">✓ respaldado</span><div class="claim-text">El Amazonas atraviesa Brasil.</div><div class="reason">La fuente respalda esta afirmación.</div><div class="evidence">Evidencia: &ldquo;Recorre varios países sudamericanos, entre ellos Brasil, Perú y Colombia.&rdquo;</div><div class="evidence">Consistencia: 100% de 3 muestras</div></div>
+<div class="claim" style="background:#16331f;border-left:4px solid #4ade80"><span class="badge" style="color:#4ade80">✓ respaldado</span><div class="claim-text">El Amazonas atraviesa Perú.</div><div class="reason">La fuente respalda esta afirmación.</div><div class="evidence">Evidencia: &ldquo;Recorre varios países sudamericanos, entre ellos Brasil, Perú y Colombia.&rdquo;</div><div class="evidence">Consistencia: 100% de 3 muestras</div></div>
+<div class="claim" style="background:#16331f;border-left:4px solid #4ade80"><span class="badge" style="color:#4ade80">✓ respaldado</span><div class="claim-text">El Amazonas atraviesa Colombia.</div><div class="reason">La fuente respalda esta afirmación.</div><div class="evidence">Evidencia: &ldquo;Recorre varios países sudamericanos, entre ellos Brasil, Perú y Colombia.&rdquo;</div><div class="evidence">Consistencia: 100% de 3 muestras</div></div></div>
+    </section>
+    
+</body>
+</html>
